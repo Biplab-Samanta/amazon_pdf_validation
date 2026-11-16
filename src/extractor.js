@@ -198,12 +198,12 @@ function parseInvoiceText(text, file = '') {
     'Rajasthan', 'Sikkim', 'Tamil Nadu',
     'Telangana', 'Tripura', 'Uttar Pradesh',
     'Uttarakhand', 'West Bengal',
-    'Delhi', 'Jammu and Kashmir',
-    'Ladakh', 'Puducherry',
+    'Delhi', 'Jammu and Kashmir', 'Jammu & Kashmir',
+    'Ladakh', 'Puducherry', 'Birbhum',
     'Chandigarh', 'Andaman and Nicobar Islands',
     'Dadra and Nagar Haveli and Daman and Diu',
-    'Dadra and Nagar Haveli',
-    'Lakshadweep'
+    'Dadra and Nagar Haveli','Hyderabad', 'lonavla',
+    'Lakshadweep','sanjan', 'KURNOOL', 'UP', 'Andaman & Nicobar', 'asif nagar', 'Kallur'
   ];
 
   if (!shipState) {
@@ -261,6 +261,7 @@ function parseInvoiceText(text, file = '') {
     cursor = m.index + m[0].length;
     const d = cleanDescription(raw, serial);
     const isShip = /^(shipping|delivery|handling|gift wrap)/i.test(d.name) || (!d.name && /shipping|delivery/i.test(raw));
+    
     // const taxes = { IGST: 0, CGST: 0, SGST: 0 };
     // types.forEach((t, i) => { taxes[t === 'UTGST' ? 'SGST' : t] += taxAmts[i] || 0; });
     if (isShip) {
@@ -268,8 +269,9 @@ function parseInvoiceText(text, file = '') {
         description: d.name || 'Shipping Charges', net: num(m[3]), tax: r2(taxAmts.reduce((a, b) => a + b, 0)),
         total, taxes, rates, itemIndex: items.length - 1
       });   // -1 = not under any product
-      continue;                                              // shipping rows have no Sl. No
+      continue;  // shipping rows have no Sl. No
     }
+    
     const qty = m[2] ? parseInt(m[2], 10) : null;
     const net = num(m[3]);
 
